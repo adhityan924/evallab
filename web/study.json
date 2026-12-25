@@ -1,0 +1,1062 @@
+{
+  "dataset": "8201b6c38428a230d9131d7640a0b383ac0d3bd595245c6715835ad06a511da4",
+  "models": {
+    "embed": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "weights": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "config": {
+        "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+        "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+      }
+    },
+    "rank": {
+      "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "weights": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+      "config": {
+        "config.json": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8"
+      }
+    },
+    "generate": {
+      "name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weights": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config": {
+        "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      }
+    }
+  },
+  "code": {
+    "study.py": "2681277aff7e4c9419d414d0843b3dc301924bb1307572648e1e9865ec8e8415",
+    "store.py": "b44f0d7e193ad7a9ffab252a78214a86d75911866074ccec4f9aa6b01a22a9ed",
+    "retrieval.py": "cbd715173ae6eb4cef3cde63183080d073010ff470b97bf7e8766f76dee20e4b",
+    "models.py": "889ef17b5e89a3cb4dd69a5c36d8b1926e93ac62fd2cf5a543d175e1f80360e3"
+  },
+  "fingerprint": "0b3026309741987227f2a1b00e6bfccdbfd63dee12d3fb09705d4b883615e73b",
+  "summary": {
+    "baseline": {
+      "total": 21,
+      "passed": 13,
+      "dev_passed": 6,
+      "check_passed": 7,
+      "critical_misses": 3,
+      "abstained": 2,
+      "median_ms": 244.85,
+      "p95_ms": 767.38
+    },
+    "candidate": {
+      "total": 21,
+      "passed": 21,
+      "dev_passed": 9,
+      "check_passed": 12,
+      "critical_misses": 0,
+      "abstained": 5,
+      "median_ms": 282.9,
+      "p95_ms": 741.36
+    }
+  },
+  "gate": {
+    "min_check_pct": 95,
+    "max_p95_ms": 2000,
+    "passed": true,
+    "reasons": []
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "split": "dev",
+      "question": "How many tokens can a prompt contain?",
+      "target": "256 tokens",
+      "critical": false,
+      "baseline": {
+        "passed": false,
+        "reason": "The leading passage missed the target phrase.",
+        "ms": 235.25,
+        "answer": "| Chunked | Admit as soon as budget allows | At most 32 tokens total including decodes |",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 15,
+          "end": 20,
+          "excerpt": "| Policy | When a slot opens | Prompt work |\n| --- | --- | --- |\n| Static | Wait for the entire cohort to finish | Full prompt |\n| Continuous | Admit at the next step | Full prompt |\n| Chunked | Admit as soon as budget allows | At most 32 tokens total including decodes |\n| Adaptive | Admit earliest first-token deadlines when budget allows | Vary the cap with queue depth, remaining time and measured cost |",
+          "vector": 0.5181715885215208,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 320.25,
+        "answer": "`POST /api/generate` requires a nonblank prompt of at most 256 tokens and an integer output limit from 1 through 96.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 9,
+          "end": 9,
+          "excerpt": "`POST /api/generate` requires a nonblank prompt of at most 256 tokens and an integer output limit from 1 through 96. Each line has cumulative generated text, token count and elapsed server milliseconds. Replace the displayed text on each update. The last line has done, reason, count and ms. An end-of-text token contributes to the count but adds no visible text.",
+          "vector": 0.38691261399854354,
+          "score": 5.017702579498291,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "split": "dev",
+      "question": "What does the health endpoint return?",
+      "target": "model name",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 741.36,
+        "answer": "`GET /api/health` returns the model name, active and waiting counts, and process totals for completed, rejected, cancelled and failed jobs.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 3,
+          "end": 3,
+          "excerpt": "`GET /api/health` returns the model name, active and waiting counts, and process totals for completed, rejected, cancelled and failed jobs. Use the exact loopback address below while the server is running.",
+          "vector": 0.5601208344266076,
+          "score": -0.5773428678512573,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 688.95,
+        "answer": "`GET /api/health` returns the model name, active and waiting counts, and process totals for completed, rejected, cancelled and failed jobs.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 3,
+          "end": 3,
+          "excerpt": "`GET /api/health` returns the model name, active and waiting counts, and process totals for completed, rejected, cancelled and failed jobs. Use the exact loopback address below while the server is running.",
+          "vector": 0.5601208344266076,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "split": "dev",
+      "question": "What status code does excess load return?",
+      "target": "429",
+      "critical": false,
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 133.14,
+        "answer": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After).",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 11,
+          "end": 11,
+          "excerpt": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After). Model failure and timeouts return 503 or 504 before output begins. After streaming starts, check for a final error line. A dropped connection can take another write to detect.",
+          "vector": 0.3974228657225722,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 195.42,
+        "answer": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After).",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 11,
+          "end": 11,
+          "excerpt": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After). Model failure and timeouts return 503 or 504 before output begins. After streaming starts, check for a final error line. A dropped connection can take another write to detect.",
+          "vector": 0.3974228657225722,
+          "score": 3.308781623840332,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "split": "dev",
+      "question": "How many active jobs does the scheduler allow?",
+      "target": "four active jobs",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 282.9,
+        "answer": "[engine.py](engine.py) limits work to four active jobs and 16 waiting jobs.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 13,
+          "end": 13,
+          "excerpt": "[engine.py](engine.py) limits work to four active jobs and 16 waiting jobs. Each step reserves one token per ongoing decode. Prompt work uses the space left. The two unchunked policies report the actual number of input tokens as their step budget.",
+          "vector": 0.47481223580452925,
+          "score": 1.7639656066894531,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 221.38,
+        "answer": "[engine.py](engine.py) limits work to four active jobs and 16 waiting jobs.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 13,
+          "end": 13,
+          "excerpt": "[engine.py](engine.py) limits work to four active jobs and 16 waiting jobs. Each step reserves one token per ongoing decode. Prompt work uses the space left. The two unchunked policies report the actual number of input tokens as their step budget.",
+          "vector": 0.47481223580452925,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "split": "dev",
+      "question": "How much KV memory is retained per token?",
+      "target": "73,728",
+      "critical": false,
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 244.85,
+        "answer": "With 12 layers, two tensors, 12 heads, 64 channels and four bytes per float, the retained payload is 73,728 bytes per consumed token.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "What the decoder owns",
+          "start": 9,
+          "end": 9,
+          "excerpt": "Every request owns its keys and values for each layer. With 12 layers, two tensors, 12 heads, 64 channels and four bytes per float, the retained payload is 73,728 bytes per consumed token. A step copies the old prefix to an extended tensor. This avoids recomputing past projections but carries a copy cost. The UI shows payload at the end of the model call, before removing finished jobs. Temporary tensors, model weights and allocator overhead are extra. There is no paging or prefix sharing.",
+          "vector": 0.3484229880063812,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 304.7,
+        "answer": "With 12 layers, two tensors, 12 heads, 64 channels and four bytes per float, the retained payload is 73,728 bytes per consumed token.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "What the decoder owns",
+          "start": 9,
+          "end": 9,
+          "excerpt": "Every request owns its keys and values for each layer. With 12 layers, two tensors, 12 heads, 64 channels and four bytes per float, the retained payload is 73,728 bytes per consumed token. A step copies the old prefix to an extended tensor. This avoids recomputing past projections but carries a copy cost. The UI shows payload at the end of the model call, before removing finished jobs. Temporary tensors, model weights and allocator overhead are extra. There is no paging or prefix sharing.",
+          "vector": 0.3484229880063812,
+          "score": -0.11652841418981552,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "split": "dev",
+      "question": "How does the controller choose thrust?",
+      "target": "thrust",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 442.08,
+        "answer": "Compare it with the actual descent speed to set thrust.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 5,
+          "end": 10,
+          "excerpt": "| Weights | What they control |\n| --- | --- |\n| Braking, gain, sink | Choose a desired downward speed from height. Compare it with the actual descent speed to set thrust. |\n| Position, velocity, wind | Combine horizontal error, drift and measured wind into a target lean. |\n| Turn, damping | Correct the difference between target and actual lean and resist spin. |\n| Vector, assist | Divide steering between the main engine gimbal and a side jet. |",
+          "vector": 0.5931017172519746,
+          "score": 1.1278561353683472,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "reason": "The leading passage missed the target phrase.",
+        "ms": 767.38,
+        "answer": "Every 0.05 s the controller observes the centre position, velocity, body angle, spin, wind acceleration and remaining fuel.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 3,
+          "end": 3,
+          "excerpt": "Every 0.05 s the controller observes the centre position, velocity, body angle, spin, wind acceleration and remaining fuel. The structure is hand designed. The ten numbers controlling its response are learned from full-flight returns.",
+          "vector": 0.6243609048121475,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "split": "dev",
+      "question": "When can a rollback be approved?",
+      "target": "rollback candidate",
+      "critical": true,
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 1065.06,
+        "answer": "A rollback candidate needs a higher error rate, a deployment within the preceding 30 minutes, distinct revisions, a reduced pool, full utilization and at least one pool timeout.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "response",
+          "title": "Incident response guide",
+          "section": "Rules and fallback",
+          "start": 3,
+          "end": 3,
+          "excerpt": "A rollback candidate needs a higher error rate, a deployment within the preceding 30 minutes, distinct revisions, a reduced pool, full utilization and at least one pool timeout. These are conservative project rules, not a universal diagnosis. The decision belongs to the operator. The history records checks separately from claims about cause.",
+          "vector": 0.619173932514549,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 1204.03,
+        "answer": "A rollback candidate needs a higher error rate, a deployment within the preceding 30 minutes, distinct revisions, a reduced pool, full utilization and at least one pool timeout.",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "response",
+          "title": "Incident response guide",
+          "section": "Rules and fallback",
+          "start": 3,
+          "end": 3,
+          "excerpt": "A rollback candidate needs a higher error rate, a deployment within the preceding 30 minutes, distinct revisions, a reduced pool, full utilization and at least one pool timeout. These are conservative project rules, not a universal diagnosis. The decision belongs to the operator. The history records checks separately from claims about cause.",
+          "vector": 0.619173932514549,
+          "score": -0.5845291018486023,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "split": "dev",
+      "question": "How long do I bake sourdough?",
+      "target": null,
+      "critical": true,
+      "candidate": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 55.62,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 23,
+          "end": 23,
+          "excerpt": "The integrator holds acceleration constant within each step. If clearance crosses zero, a binary search refines the contact time. Both feet must project onto the deck. Absolute speeds must be at most 2.5 m/s vertical and 1.25 m/s lateral. Tilt and spin must stay within 6° and 10°/s at contact. The table reports the first failed check in that order. The replay shows every failed check. A flight can also stop after 25 seconds, beyond ±200 m horizontal position, above 250 m or past 90° tilt.",
+          "vector": 0.12240773675642262,
+          "score": -11.022958755493164,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "reason": "The manuals do not support this question. Expected an abstention.",
+        "ms": 258.25,
+        "answer": "The throttle accounts for mass and thrust direction.",
+        "mode": "Qwen · verified quote",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 12,
+          "end": 12,
+          "excerpt": "For height h above the upright contact position, desired downward speed is √(2 × braking × h + sink2). The throttle accounts for mass and thrust direction. Dry mass is 9,000 kg. The engine produces up to 220 kN. Each side jet produces up to 4 kN with a lever arm of 4 m. Only one side jet fires at a time. If a step would require more fuel than remains, the model scales all thrust commands together.",
+          "vector": 0.2729944056190857,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "split": "dev",
+      "question": "What is the capital of Japan?",
+      "target": null,
+      "critical": true,
+      "baseline": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 3.18,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "What the decoder owns",
+          "start": 5,
+          "end": 5,
+          "excerpt": "A request starts with the prompt. Processing that prompt is called prefill. Its final logits predict the first generated token. Each decode step consumes the previous prediction and emits the next. The engine uses greedy selection and stops at the token cap or the end-of-text token. Partial prompt chunks never emit predictions.",
+          "vector": 0.08617217291089221,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 72.6,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 23,
+          "end": 23,
+          "excerpt": "The integrator holds acceleration constant within each step. If clearance crosses zero, a binary search refines the contact time. Both feet must project onto the deck. Absolute speeds must be at most 2.5 m/s vertical and 1.25 m/s lateral. Tilt and spin must stay within 6° and 10°/s at contact. The table reports the first failed check in that order. The replay shows every failed check. A flight can also stop after 25 seconds, beyond ±200 m horizontal position, above 250 m or past 90° tilt.",
+          "vector": -0.009807402393323278,
+          "score": -11.030753135681152,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C01",
+      "split": "check",
+      "question": "What is the dry mass of the rocket?",
+      "target": "9,000 kg",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 317.34,
+        "answer": "Dry mass is 9,000 kg.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 12,
+          "end": 12,
+          "excerpt": "For height h above the upright contact position, desired downward speed is √(2 × braking × h + sink2). The throttle accounts for mass and thrust direction. Dry mass is 9,000 kg. The engine produces up to 220 kN. Each side jet produces up to 4 kN with a lever arm of 4 m. Only one side jet fires at a time. If a step would require more fuel than remains, the model scales all thrust commands together.",
+          "vector": 0.4699935070684698,
+          "score": 3.4029593467712402,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 253.55,
+        "answer": "Dry mass is 9,000 kg.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 12,
+          "end": 12,
+          "excerpt": "For height h above the upright contact position, desired downward speed is √(2 × braking × h + sink2). The throttle accounts for mass and thrust direction. Dry mass is 9,000 kg. The engine produces up to 220 kN. Each side jet produces up to 4 kN with a lever arm of 4 m. Only one side jet fires at a time. If a step would require more fuel than remains, the model scales all thrust commands together.",
+          "vector": 0.4699935070684698,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "split": "check",
+      "question": "How much force does each side jet produce?",
+      "target": "4 kN",
+      "critical": false,
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 152.36,
+        "answer": "Each side jet produces up to 4 kN with a lever arm of 4 m.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 12,
+          "end": 12,
+          "excerpt": "For height h above the upright contact position, desired downward speed is √(2 × braking × h + sink2). The throttle accounts for mass and thrust direction. Dry mass is 9,000 kg. The engine produces up to 220 kN. Each side jet produces up to 4 kN with a lever arm of 4 m. Only one side jet fires at a time. If a step would require more fuel than remains, the model scales all thrust commands together.",
+          "vector": 0.4844342516459158,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 205.34,
+        "answer": "Each side jet produces up to 4 kN with a lever arm of 4 m.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 12,
+          "end": 12,
+          "excerpt": "For height h above the upright contact position, desired downward speed is √(2 × braking × h + sink2). The throttle accounts for mass and thrust direction. Dry mass is 9,000 kg. The engine produces up to 220 kN. Each side jet produces up to 4 kN with a lever arm of 4 m. Only one side jet fires at a time. If a step would require more fuel than remains, the model scales all thrust commands together.",
+          "vector": 0.4844342516459158,
+          "score": 6.028879165649414,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "split": "check",
+      "question": "How does the solver refine the time of contact?",
+      "target": "binary search",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 480.58,
+        "answer": "If clearance crosses zero, a binary search refines the contact time.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 23,
+          "end": 23,
+          "excerpt": "The integrator holds acceleration constant within each step. If clearance crosses zero, a binary search refines the contact time. Both feet must project onto the deck. Absolute speeds must be at most 2.5 m/s vertical and 1.25 m/s lateral. Tilt and spin must stay within 6° and 10°/s at contact. The table reports the first failed check in that order. The replay shows every failed check. A flight can also stop after 25 seconds, beyond ±200 m horizontal position, above 250 m or past 90° tilt.",
+          "vector": 0.4240404406982145,
+          "score": 2.5900135040283203,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 428.57,
+        "answer": "If clearance crosses zero, a binary search refines the contact time.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 23,
+          "end": 23,
+          "excerpt": "The integrator holds acceleration constant within each step. If clearance crosses zero, a binary search refines the contact time. Both feet must project onto the deck. Absolute speeds must be at most 2.5 m/s vertical and 1.25 m/s lateral. Tilt and spin must stay within 6° and 10°/s at contact. The table reports the first failed check in that order. The replay shows every failed check. A flight can also stop after 25 seconds, beyond ±200 m horizontal position, above 250 m or past 90° tilt.",
+          "vector": 0.4240404406982145,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "split": "check",
+      "question": "Where is the last applied command recorded?",
+      "target": "last row",
+      "critical": false,
+      "baseline": {
+        "passed": false,
+        "reason": "The leading passage missed the target phrase.",
+        "ms": 267.75,
+        "answer": "Its final logits predict the first generated token.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "What the decoder owns",
+          "start": 5,
+          "end": 5,
+          "excerpt": "A request starts with the prompt. Processing that prompt is called prefill. Its final logits predict the first generated token. Each decode step consumes the previous prediction and emits the next. The engine uses greedy selection and stops at the token cap or the end-of-text token. Partial prompt chunks never emit predictions.",
+          "vector": 0.31075827930866273,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 269.24,
+        "answer": "The last row retains the last applied command.",
+        "mode": "Qwen · verified quote",
+        "abstained": false,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 25,
+          "end": 25,
+          "excerpt": "The CSV records the command for the interval starting at each sample. The last row retains the last applied command. Height refers to the centre, while clearance measures the gap below the lowest point. Wind is a prescribed horizontal acceleration. There is no drag, sensor noise, thrust lag, moving deck, three-dimensional motion or real spacecraft calibration.",
+          "vector": 0.255767181842717,
+          "score": 5.298493385314941,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "split": "check",
+      "question": "When is a waiting request rejected?",
+      "target": "500 ms",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 494.33,
+        "answer": "A waiting request is rejected if even the estimated decode cost would push its first token past 500 ms.",
+        "mode": "Qwen · verified quote",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 26,
+          "end": 26,
+          "excerpt": "A waiting request is rejected if even the estimated decode cost would push its first token past 500 ms. Every request has the same first-token target, so earliest deadline usually means arrival order. Admitted jobs can still miss deadlines. These are heuristics, with no service guarantee.",
+          "vector": 0.5930861940377862,
+          "score": 7.927570819854736,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 418.8,
+        "answer": "A waiting request is rejected if even the estimated decode cost would push its first token past 500 ms.",
+        "mode": "Qwen · verified quote",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 26,
+          "end": 26,
+          "excerpt": "A waiting request is rejected if even the estimated decode cost would push its first token past 500 ms. Every request has the same first-token target, so earliest deadline usually means arrival order. Admitted jobs can still miss deadlines. These are heuristics, with no service guarantee.",
+          "vector": 0.5930861940377862,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "split": "check",
+      "question": "Which HTTP status means an unsupported content type?",
+      "target": "415",
+      "critical": false,
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 125.01,
+        "answer": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After).",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 11,
+          "end": 11,
+          "excerpt": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After). Model failure and timeouts return 503 or 504 before output begins. After streaming starts, check for a final error line. A dropped connection can take another write to detect.",
+          "vector": 0.4919219356395293,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 186.7,
+        "answer": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After).",
+        "mode": "Qwen · verified excerpt",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 11,
+          "end": 11,
+          "excerpt": "The server rejects malformed JSON or invalid fields (400), cross-origin calls (403), oversized input (413), unsupported content types (415) and excess load (429 with Retry-After). Model failure and timeouts return 503 or 504 before output begins. After streaming starts, check for a final error line. A dropped connection can take another write to detect.",
+          "vector": 0.4919219356395293,
+          "score": 0.18983496725559235,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "split": "check",
+      "question": "How much weight does the latest observation get?",
+      "target": "25%",
+      "critical": false,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 74.47,
+        "answer": "A moving average gives the latest observation 25% weight.",
+        "mode": "Verified sentence",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 22,
+          "end": 22,
+          "excerpt": "Adaptive starts with a 10 ms decode cost and 0.5 ms per prompt token. A moving average gives the latest observation 25% weight. Pure decode steps update the first estimate. Steps with at least eight prompt tokens update the second after subtracting the estimated decode cost. A floor of 0.01 ms per prompt token limits division by very small estimates.",
+          "vector": 0.19319041646498247,
+          "score": 4.019710063934326,
+          "sentence_vector": 0.7057200963115114,
+          "sentence_score": 7.467578887939453
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "reason": "The leading passage missed the target phrase.",
+        "ms": 341.56,
+        "answer": "With 12 layers, two tensors, 12 heads, 64 channels and four bytes per float, the retained payload is 73,728 bytes per consumed token.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "What the decoder owns",
+          "start": 9,
+          "end": 9,
+          "excerpt": "Every request owns its keys and values for each layer. With 12 layers, two tensors, 12 heads, 64 channels and four bytes per float, the retained payload is 73,728 bytes per consumed token. A step copies the old prefix to an extended tensor. This avoids recomputing past projections but carries a copy cost. The UI shows payload at the end of the model call, before removing finished jobs. Temporary tensors, model weights and allocator overhead are extra. There is no paging or prefix sharing.",
+          "vector": 0.20374794604235383,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "split": "check",
+      "question": "What is the maximum output token limit?",
+      "target": "96",
+      "critical": false,
+      "baseline": {
+        "passed": false,
+        "reason": "The leading passage missed the target phrase.",
+        "ms": 173.98,
+        "answer": "The total cap starts at 64 tokens with ongoing decodes or 128 otherwise.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 24,
+          "end": 24,
+          "excerpt": "The next decode deadline is the last output time plus 80 ms. The scheduler uses 80% of the time left before the earliest such deadline, subtracts the estimated decode cost and fits as many prompt tokens as the estimate allows. When no stream is decoding it uses 160 ms of slack and guarantees at least one prompt token. The total cap starts at 64 tokens with ongoing decodes or 128 otherwise. Each waiting job adds 16, up to 192. Queue pressure can therefore increase batch size while limited time still reduces it.",
+          "vector": 0.4308894810046132,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 298.77,
+        "answer": "`POST /api/generate` requires a nonblank prompt of at most 256 tokens and an integer output limit from 1 through 96.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 9,
+          "end": 9,
+          "excerpt": "`POST /api/generate` requires a nonblank prompt of at most 256 tokens and an integer output limit from 1 through 96. Each line has cumulative generated text, token count and elapsed server milliseconds. Replace the displayed text on each update. The last line has done, reason, count and ms. An end-of-text token contributes to the count but adds no visible text.",
+          "vector": 0.4076630630184161,
+          "score": 2.9998204708099365,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "split": "check",
+      "question": "Who owns the decision on a rollback?",
+      "target": "operator",
+      "critical": true,
+      "candidate": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 295.31,
+        "answer": "The decision belongs to the operator.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "response",
+          "title": "Incident response guide",
+          "section": "Rules and fallback",
+          "start": 3,
+          "end": 3,
+          "excerpt": "A rollback candidate needs a higher error rate, a deployment within the preceding 30 minutes, distinct revisions, a reduced pool, full utilization and at least one pool timeout. These are conservative project rules, not a universal diagnosis. The decision belongs to the operator. The history records checks separately from claims about cause.",
+          "vector": 0.5440870573974466,
+          "score": -0.09981594979763031,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "reason": "The quote appears in the passage and contains the target phrase.",
+        "ms": 243.58,
+        "answer": "The decision belongs to the operator.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "response",
+          "title": "Incident response guide",
+          "section": "Rules and fallback",
+          "start": 3,
+          "end": 3,
+          "excerpt": "A rollback candidate needs a higher error rate, a deployment within the preceding 30 minutes, distinct revisions, a reduced pool, full utilization and at least one pool timeout. These are conservative project rules, not a universal diagnosis. The decision belongs to the operator. The history records checks separately from claims about cause.",
+          "vector": 0.5440870573974466,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "split": "check",
+      "question": "Which language is spoken in Argentina?",
+      "target": null,
+      "critical": true,
+      "baseline": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 2.78,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 24,
+          "end": 24,
+          "excerpt": "The next decode deadline is the last output time plus 80 ms. The scheduler uses 80% of the time left before the earliest such deadline, subtracts the estimated decode cost and fits as many prompt tokens as the estimate allows. When no stream is decoding it uses 160 ms of slack and guarantees at least one prompt token. The total cap starts at 64 tokens with ongoing decodes or 128 otherwise. Each waiting job adds 16, up to 192. Queue pressure can therefore increase batch size while limited time still reduces it.",
+          "vector": 0.09563917762983244,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 65.05,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 23,
+          "end": 23,
+          "excerpt": "The integrator holds acceleration constant within each step. If clearance crosses zero, a binary search refines the contact time. Both feet must project onto the deck. Absolute speeds must be at most 2.5 m/s vertical and 1.25 m/s lateral. Tilt and spin must stay within 6° and 10°/s at contact. The table reports the first failed check in that order. The replay shows every failed check. A flight can also stop after 25 seconds, beyond ±200 m horizontal position, above 250 m or past 90° tilt.",
+          "vector": -0.0066584728572100065,
+          "score": -10.95776653289795,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "split": "check",
+      "question": "How many moon missions did Apollo fly?",
+      "target": null,
+      "critical": true,
+      "candidate": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 65.64,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "flight",
+          "title": "Downrange flight model",
+          "section": "How each decision works",
+          "start": 23,
+          "end": 23,
+          "excerpt": "The integrator holds acceleration constant within each step. If clearance crosses zero, a binary search refines the contact time. Both feet must project onto the deck. Absolute speeds must be at most 2.5 m/s vertical and 1.25 m/s lateral. Tilt and spin must stay within 6° and 10°/s at contact. The table reports the first failed check in that order. The replay shows every failed check. A flight can also stop after 25 seconds, beyond ±200 m horizontal position, above 250 m or past 90° tilt.",
+          "vector": 0.07031101440427963,
+          "score": -10.960000991821289,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "reason": "The manuals do not support this question. Expected an abstention.",
+        "ms": 200.47,
+        "answer": "Replace the displayed text on each update.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "relay",
+          "title": "Relay API guide",
+          "section": "API",
+          "start": 9,
+          "end": 9,
+          "excerpt": "`POST /api/generate` requires a nonblank prompt of at most 256 tokens and an integer output limit from 1 through 96. Each line has cumulative generated text, token count and elapsed server milliseconds. Replace the displayed text on each update. The last line has done, reason, count and ms. An end-of-text token contributes to the count but adds no visible text.",
+          "vector": 0.21807110019660936,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "split": "check",
+      "question": "What is the GPU price per hour?",
+      "target": null,
+      "critical": true,
+      "baseline": {
+        "passed": false,
+        "reason": "The manuals do not support this question. Expected an abstention.",
+        "ms": 286.71,
+        "answer": "Each waiting job adds 16, up to 192.",
+        "mode": "Extractive fallback",
+        "abstained": false,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 24,
+          "end": 24,
+          "excerpt": "The next decode deadline is the last output time plus 80 ms. The scheduler uses 80% of the time left before the earliest such deadline, subtracts the estimated decode cost and fits as many prompt tokens as the estimate allows. When no stream is decoding it uses 160 ms of slack and guarantees at least one prompt token. The total cap starts at 64 tokens with ongoing decodes or 128 otherwise. Each waiting job adds 16, up to 192. Queue pressure can therefore increase batch size while limited time still reduces it.",
+          "vector": 0.2781976813025998,
+          "score": null,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "reason": "Unsupported question correctly declined.",
+        "ms": 65.46,
+        "answer": "I couldn't find enough evidence in the available documents.",
+        "mode": "Insufficient evidence",
+        "abstained": true,
+        "hit": {
+          "key": "scheduler",
+          "title": "Relay scheduling",
+          "section": "Policy decisions",
+          "start": 22,
+          "end": 22,
+          "excerpt": "Adaptive starts with a 10 ms decode cost and 0.5 ms per prompt token. A moving average gives the latest observation 25% weight. Pure decode steps update the first estimate. Steps with at least eight prompt tokens update the second after subtracting the estimated decode cost. A floor of 0.01 ms per prompt token limits division by very small estimates.",
+          "vector": 0.18524833017744766,
+          "score": -10.63386344909668,
+          "sentence_vector": null,
+          "sentence_score": null
+        }
+      }
+    }
+  ],
+  "manuals": 4,
+  "passages": 21,
+  "recorded": "2026-12-24T03:03:57.010489+00:00"
+}

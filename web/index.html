@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvalLab · Release review</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=32">
+<script type="module" src="app.mjs?v=32"></script>
+<header><div class="wrap line">
+  <strong><img src="mark.svg" width="32" height="32" alt="">EvalLab</strong>
+  <span class="crumb">/</span><span class="crumb">Strata retrieval</span>
+  <div class="actions"><button id="details" disabled>Run details</button><button id="download" title="Download all 21 paired results, limits and review choices" class="blue" disabled>Export review</button></div>
+</div></header>
+<main class="wrap">
+<p id="loading" role="status">Opening the measured run…</p>
+<section id="workspace" hidden>
+  <div class="title line"><h1>Release review</h1><span id="decision"></span><span id="stamp"></span></div>
+  <div class="overview">
+    <section class="matrix">
+      <div class="line"><h2>Case comparison</h2><div class="legend"><span>Pass</span><span>Miss</span></div></div>
+      <div id="grid"></div>
+      <div class="line" id="change"></div>
+    </section>
+    <section class="rules panel">
+      <div class="line"><h2 id="gateTitle">Release criteria</h2><button id="settings">Adjust limits</button></div>
+      <div id="checks"></div>
+    </section>
+  </div>
+  <div class="review">
+    <section class="panel queue">
+      <div class="line"><h2>Questions <span id="count"></span></h2>
+      <select id="filter" aria-label="Filter cases"><option value="all">All cases</option><option value="miss">Candidate misses</option><option value="change">Changed</option><option value="critical">Critical</option><option value="check">Checks only</option><option value="flag">Flagged</option></select></div>
+      <input id="search" type="search" placeholder="Find a question or ID" aria-label="Search questions">
+      <div id="list"></div>
+    </section>
+    <section class="panel reader" aria-label="Case evidence">
+      <div id="case"></div>
+      <div id="assess" class="line"><span id="reviewed" role="status"></span><div class="line" role="group" aria-label="Review candidate grade">
+        <button id="agree" aria-pressed="false">Agree</button><button id="flag" aria-pressed="false">Flag for review</button>
+      </div></div>
+    </section>
+  </div>
+  <footer>Recorded locally · Manual reviews stay in this tab until reload. Export to keep a copy.</footer>
+</section>
+</main>
+<dialog id="modal"><form method="dialog"><div class="line"><h2 id="dialogTitle"></h2><button aria-label="Close dialog">Close</button></div></form><div id="info"></div></dialog>
+</html>
